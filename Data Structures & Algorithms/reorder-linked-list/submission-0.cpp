@@ -1,0 +1,34 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+
+class Solution {
+public:
+    void reorderList(ListNode* head) {
+        // hashmap index to node or sum
+        ListNode* curr = head;
+        std::unordered_map<int, ListNode*> index_map;
+        int idx = 0;
+        while (curr != nullptr) {
+            index_map[idx++] = curr;
+            curr = curr->next;
+        }
+        --idx;
+        for (int i = 0; i < idx; ++i) {
+            index_map[i]->next = index_map[idx - i];
+            if (i == static_cast<int>(std::ceil(static_cast<double>(idx)/2))) {
+                index_map[i]->next = nullptr;
+                break;
+            } else {
+                index_map[idx - i]->next = index_map[i + 1];
+            }
+        }
+    }
+};
